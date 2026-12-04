@@ -1,0 +1,35 @@
+---
+import { featuredLanguages, totalLanguages } from '../data/languages';
+
+const more = totalLanguages - featuredLanguages.length;
+---
+
+<ul class="langs" aria-label={`Some of the ${totalLanguages} supported languages`}>
+  {featuredLanguages.map((language) => <li>{language}</li>)}
+  <li class="more">+{more} more</li>
+</ul>
+
+<style>
+  .langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-pill);
+    padding: 8px 14px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+  }
+  .more {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-dark);
+  }
+</style>

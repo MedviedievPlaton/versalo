@@ -1,0 +1,96 @@
+---
+import type { Plan } from '../data/pricing';
+
+interface Props {
+  plan: Plan;
+}
+
+const { plan } = Astro.props;
+---
+
+<div>
+  <form id="lead-form" data-plan={plan.id} novalidate>
+    <h3>Start your {plan.name} plan</h3>
+    <p class="note">We'll email you a setup link. No card needed to look around.</p>
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" />
+      <div class="error" id="name-error" aria-live="polite"></div>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="email-error" />
+      <div class="error" id="email-error" aria-live="polite"></div>
+    </div>
+    <button class="btn" type="submit">Get started</button>
+  </form>
+  <div class="success" id="success" role="status" tabindex="-1" hidden>
+    <h3>You're in!</h3>
+    <p>Thanks – check your inbox for the link to connect your Shopify store.</p>
+  </div>
+</div>
+
+<script>
+  import { initSignupForm } from '../scripts/signup-form';
+
+  const form = document.getElementById('lead-form') as HTMLFormElement | null;
+  const success = document.getElementById('success');
+  if (form && success) initSignupForm(form, success);
+</script>
+
+<style>
+  form {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    background: #fff;
+  }
+  h3 {
+    margin: 0 0 4px;
+    font-size: 1.3rem;
+  }
+  .field {
+    margin-top: 18px;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  input {
+    width: 100%;
+    font: inherit;
+    padding: 12px 14px;
+    border: 1px solid #94a8a3;
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+    background: #fff;
+  }
+  input:focus {
+    outline: 3px solid #99f6e4;
+    border-color: var(--color-brand);
+  }
+  input[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+  .error {
+    color: var(--color-error);
+    font-size: 0.9rem;
+    margin-top: 6px;
+    min-height: 1.2em;
+  }
+  .btn {
+    margin-top: 22px;
+    width: 100%;
+  }
+  .success {
+    border: 1px solid #99f6e4;
+    background: #f0fdfa;
+    color: #134e4a;
+    border-radius: var(--radius-lg);
+    padding: 30px;
+  }
+  .success h3 {
+    margin: 0 0 6px;
+  }
+</style>

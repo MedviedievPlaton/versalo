@@ -1,0 +1,85 @@
+---
+import LanguageList from './LanguageList.astro';
+import { starterPlan } from '../data/pricing';
+---
+
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow">For Shopify store owners</span>
+      <h1>Sell in 30 languages <em>by Friday</em></h1>
+      <p class="lead">
+        Versalo translates your whole Shopify store – products, collections, checkout and order emails – in one click.
+        No developers, no spreadsheets, no copy-paste.
+      </p>
+      <a class="btn cta" href="#signup">Start for ${starterPlan.price}/{starterPlan.period}</a>
+      <p class="note">Set up in 5 minutes · Cancel anytime</p>
+    </div>
+    <LanguageList />
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: var(--color-dark);
+    color: #fff;
+    padding: 40px 0 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -120px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.22), rgba(45, 212, 191, 0) 70%);
+    pointer-events: none;
+  }
+  .grid {
+    position: relative;
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+  }
+  .eyebrow {
+    display: inline-block;
+    background: rgba(45, 212, 191, 0.14);
+    color: var(--color-accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(94, 234, 212, 0.3);
+  }
+  h1 {
+    font-size: clamp(2.2rem, 6.5vw, 3.6rem);
+    line-height: 1.05;
+    margin: 18px 0;
+    letter-spacing: -0.025em;
+  }
+  em {
+    font-style: normal;
+    color: var(--color-accent);
+  }
+  .lead {
+    font-size: 1.15rem;
+    color: var(--color-on-dark);
+    margin: 0 0 28px;
+    max-width: 34em;
+  }
+  .cta {
+    box-shadow: 0 8px 24px rgba(194, 65, 12, 0.35);
+  }
+  .note {
+    color: var(--color-on-dark-muted);
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+import type { Plan } from '../data/pricing';
+
+interface Props {
+  plan: Plan;
+}
+
+const { plan } = Astro.props;
+const headingId = `plan-${plan.id}`;
+---
+
+<div class="price" aria-labelledby={headingId}>
+  <div class="plan" id={headingId}>{plan.name}</div>
+  <div class="amount">${plan.price}<span>/{plan.period}</span></div>
+  <p>{plan.summary}</p>
+  <ul>
+    {plan.features.map((feature) => <li>{feature}</li>)}
+  </ul>
+</div>
+
+<style>
+  .price {
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    background: var(--color-dark);
+    color: #fff;
+    box-shadow: 0 16px 40px rgba(11, 46, 41, 0.18);
+  }
+  .plan {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--color-dark);
+    background: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+  }
+  .amount {
+    font-size: 3.2rem;
+    font-weight: 800;
+    margin: 10px 0 4px;
+  }
+  .amount span {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-on-dark-muted);
+  }
+  p {
+    color: var(--color-on-dark);
+    margin: 0;
+  }
+  ul {
+    padding: 0;
+    margin: 18px 0 0;
+    list-style: none;
+  }
+  li {
+    padding: 7px 0 7px 28px;
+    position: relative;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 13px;
+    width: 12px;
+    height: 7px;
+    border-left: 3px solid var(--color-accent);
+    border-bottom: 3px solid var(--color-accent);
+    transform: rotate(-45deg);
+  }
+</style>

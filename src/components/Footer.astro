@@ -1,0 +1,18 @@
+---
+import { siteConfig } from '../config/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap">© {year} {siteConfig.name} · A fictional product built as a work sample</div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--color-border);
+    padding: 24px 0;
+    color: var(--color-subtle);
+    font-size: 0.9rem;
+  }
+</style>

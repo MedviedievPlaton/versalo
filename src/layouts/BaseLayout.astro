@@ -1,0 +1,17 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import { siteConfig } from '../config/site';
+---
+
+<!doctype html>
+<html lang={siteConfig.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

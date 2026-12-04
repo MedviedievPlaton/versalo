@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+import { siteConfig } from '../config/site';
+---
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href={import.meta.env.BASE_URL} aria-label={`${siteConfig.name} home`}>
+      <Logo />
+      {siteConfig.name}
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    background: var(--color-dark);
+    padding: 20px 0;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: #fff;
+    text-decoration: none;
+  }
+</style>

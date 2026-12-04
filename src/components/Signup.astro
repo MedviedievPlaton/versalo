@@ -1,0 +1,25 @@
+---
+import PricingCard from './PricingCard.astro';
+import SignupForm from './SignupForm.astro';
+import { starterPlan } from '../data/pricing';
+---
+
+<section class="section section--alt" id="signup">
+  <div class="wrap grid">
+    <PricingCard plan={starterPlan} />
+    <SignupForm plan={starterPlan} />
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 32px;
+    align-items: start;
+  }
+  @media (min-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
